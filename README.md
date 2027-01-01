@@ -40,6 +40,14 @@ BeamMobile/
 │       ├── SoftBodySim.kt       # XPBD 质点-弹簧软体物理 + 驱动/转向/碰撞
 │       ├── Obstacles.kt         # 场景与凸体障碍（平地/撞墙/跳台）
 │       └── Verify.kt            # JVM 验证程序（装配/静置/跌落/驾驶/转向/刹车/撞墙）
+├── data/                        # 从 BeamNG 提取的引擎所需数据（约 9 MB，已随仓库提供）
+│   ├── vehicles/                # 116 个只含 .jbeam 的车辆/道具 zip（保留原内部路径）
+│   ├── lua/                     # 游戏 lua 脚本（319 个文件）
+│   ├── config/                  # startup.ini / main.cs / integrity.json
+│   └── assets-info.json
+├── tools/
+│   ├── trim_assets.py           # 从原版 content/vehicles 裁出 jbeam-only zip
+│   └── split_game.py            # 将完整 game 目录无损分卷（供自行备份到私有存储）
 └── app/                         # 安卓应用层（待实现）
 ```
 
@@ -58,17 +66,19 @@ BeamMobile/
 
 ### 验证引擎核心
 
-需要提供 BeamNG 的 `content/vehicles` 目录（内含 `common.zip` 与各车辆 zip）：
+仓库自带的 `data/vehicles` 已包含全部 116 个车辆的 `.jbeam`（含 `common.zip`），clone 下来即可直接验证：
 
 ```bash
-gradle :engine:verifyVehicles --args="<content/vehicles 路径> coupe"
+gradle :engine:verifyVehicles --args="data/vehicles coupe"
 ```
+
+如需从原版完整游戏重新提取数据：`python tools/trim_assets.py <原版 content/vehicles 路径> data`
 
 ## 重要说明
 
-1. **本仓库只含我们自己编写的引擎源码，不含任何 BeamNG 游戏资源（`.jbeam` / `.dae` / `.dds` / 可执行文件）。** 原游戏为 BeamNG GmbH 商业软件，请自行合法获取素材后运行，不要将游戏本体或素材随本仓库分发。
+1. **本仓库含引擎源码 + 从 BeamNG 提取的 `.jbeam` / `lua` 等数据，不含原版可执行文件（`.exe` / `.dll`）、模型（`.dae`）或贴图（`.dds`）。** 引擎只依赖 jbeam/lua 即可运行；原游戏本体为 BeamNG GmbH 商业软件，请勿将完整游戏本体公开分发。如需把完整 8.5 GB 游戏搬到自己的私有云存储，可用 `tools/split_game.py` 无损分卷（每卷 < 2 GB）。
 2. `local.properties`、构建产物、日志已被 `.gitignore` 忽略，换云端环境后需按上文重新配置 SDK 路径。
-3. 换云端环境时，把本仓库 clone 下来即可获得全部源码与本说明，从 `:app` 模块继续开发。
+3. 换云端环境时，把本仓库 clone 下来即可获得全部源码、数据与说明，从 `:app` 模块继续开发。
 
 ## 关键实现备忘（接手必读）
 
