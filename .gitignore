@@ -1,0 +1,24 @@
+# Gradle / Kotlin build outputs
+.gradle/
+.kotlin/
+build/
+*/build/
+*.log
+
+# Local machine config (SDK paths, secrets)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Android artifacts
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+
+# OS
+.DS_Store
+Thumbs.db
